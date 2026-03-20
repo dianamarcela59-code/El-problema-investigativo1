@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVESTIGA+ | Del Problema a la Investigación · Estudiante</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --teal: #00B4D8;
+    --teal-dark: #0077B6;
+    --gold: #FFB703;
+    --gold-dark: #FB8500;
+    --green: #06D6A0;
+    --red: #EF233C;
+    --white: #F8F9FA;
+    --gray: #8D99AE;
+    --card-bg: #132338;
+    --card-border: #1E3A5F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── BACKGROUND TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(0,180,216,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(0,119,182,.10) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative; z-index: 10;
+    padding: 24px 40px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--card-border);
+    background: rgba(13,27,42,.7); backdrop-filter: blur(12px);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--navy);
+  }
+  .logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; }
+  .logo-text span { color: var(--teal); }
+
+  .header-right { display: flex; align-items: center; gap: 24px; }
+  .course-badge {
+    font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gray); padding: 6px 14px; border: 1px solid var(--card-border);
+    border-radius: 20px;
+  }
+
+  /* ─── SCOREBOARD ─── */
+  .scoreboard {
+    display: flex; gap: 8px;
+  }
+  .score-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 13px; font-weight: 600;
+    background: rgba(255,183,3,.12); border: 1px solid rgba(255,183,3,.3); color: var(--gold);
+  }
+  .score-pill.xp { background: rgba(6,214,160,.12); border-color: rgba(6,214,160,.3); color: var(--green); }
+
+  /* ─── MAIN LAYOUT ─── */
+  main {
+    position: relative; z-index: 1;
+    max-width: 960px; margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center; margin-bottom: 56px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-session {
+    display: inline-block; margin-bottom: 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); padding: 6px 16px;
+    border: 1px solid rgba(0,180,216,.4); border-radius: 20px;
+    background: rgba(0,180,216,.08);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(28px, 5vw, 48px); line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { color: var(--teal); font-style: normal; }
+  .hero p { font-size: 16px; color: var(--gray); max-width: 580px; margin: 0 auto 28px; line-height: 1.7; }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0; margin-bottom: 56px;
+    animation: fadeUp .6s .15s ease both;
+  }
+  .timeline-step {
+    display: flex; align-items: center; gap: 0;
+    font-size: 11px; font-weight: 500; color: var(--gray);
+    text-transform: uppercase; letter-spacing: .07em;
+  }
+  .timeline-step .dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px; flex-shrink: 0;
+    background: var(--card-bg); border: 2px solid var(--card-border); color: var(--gray);
+    transition: all .3s;
+  }
+  .timeline-step.active .dot { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+  .timeline-step.done .dot { background: var(--green); border-color: var(--green); color: var(--navy); }
+  .timeline-step .label { margin: 0 8px; white-space: nowrap; }
+  .timeline-connector {
+    width: 40px; height: 1px; background: var(--card-border); flex-shrink: 0;
+    margin: 0 4px;
+  }
+
+  /* ─── SECTION LABEL ─── */
+  .section-tag {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  }
+  .tag-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .tag-label {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+  }
+  .tag-time {
+    margin-left: auto;
+    font-size: 11px; font-weight: 500; color: var(--teal);
+    background: rgba(0,180,216,.1); border: 1px solid rgba(0,180,216,.2);
+    padding: 3px 10px; border-radius: 20px;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 32px;
+    margin-bottom: 16px;
+    transition: border-color .3s;
+    animation: fadeUp .5s ease both;
+  }
+  .card:hover { border-color: rgba(0,180,216,.35); }
+
+  .card-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 20px; gap: 16px;
+  }
+  .card h2 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 20px; line-height: 1.3;
+  }
+  .difficulty-badge {
+    flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 8px;
+  }
+  .diff-1 { background: rgba(6,214,160,.15); color: var(--green); border: 1px solid rgba(6,214,160,.3); }
+  .diff-2 { background: rgba(255,183,3,.15); color: var(--gold); border: 1px solid rgba(255,183,3,.3); }
+  .diff-3 { background: rgba(239,35,60,.15); color: var(--red); border: 1px solid rgba(239,35,60,.3); }
+
+  .card p { font-size: 14px; color: var(--gray); line-height: 1.75; margin-bottom: 16px; }
+  .card p strong { color: var(--white); }
+
+  /* ─── SITUATION BOX ─── */
+  .situation-box {
+    background: rgba(0,119,182,.12);
+    border: 1px solid rgba(0,180,216,.25);
+    border-left: 4px solid var(--teal);
+    border-radius: 12px; padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .situation-box .sit-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+  }
+  .situation-box p { font-size: 13px; line-height: 1.8; color: rgba(248,249,250,.85); margin: 0; }
+
+  /* ─── RETO / CHALLENGE BLOCK ─── */
+  .reto-block {
+    background: rgba(0,0,0,.2);
+    border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .reto-block h3 {
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .reto-num {
+    width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: var(--navy);
+  }
+  .reto-num.t { background: var(--teal); }
+  .reto-num.g { background: var(--gold); }
+  .reto-num.r { background: var(--red); }
+
+  /* ─── GAME OPTIONS ─── */
+  .options-grid {
+    display: grid; gap: 10px; margin-bottom: 16px;
+  }
+  .option-btn {
+    background: rgba(255,255,255,.04);
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px; padding: 14px 18px;
+    color: var(--white); font-size: 14px; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; text-align: left; transition: all .2s;
+    line-height: 1.5;
+  }
+  .option-btn:hover {
+    background: rgba(0,180,216,.1);
+    border-color: rgba(0,180,216,.5);
+    transform: translateX(4px);
+  }
+  .option-btn.correct {
+    background: rgba(6,214,160,.15);
+    border-color: var(--green); color: var(--green);
+    pointer-events: none;
+  }
+  .option-btn.incorrect {
+    background: rgba(239,35,60,.12);
+    border-color: var(--red); color: rgba(239,35,60,.8);
+    pointer-events: none;
+  }
+  .option-btn.disabled { pointer-events: none; opacity: .5; }
+  .option-letter {
+    display: inline-block; width: 22px; height: 22px;
+    border-radius: 6px; background: rgba(255,255,255,.1);
+    font-size: 11px; font-weight: 700; text-align: center; line-height: 22px;
+    margin-right: 10px; flex-shrink: 0;
+  }
+
+  /* ─── FEEDBACK BOX ─── */
+  .feedback-box {
+    border-radius: 12px; padding: 16px 20px;
+    font-size: 13px; line-height: 1.7; display: none;
+    margin-top: 10px;
+  }
+  .feedback-box.show { display: block; animation: slideIn .3s ease; }
+  .feedback-box.success {
+    background: rgba(6,214,160,.1); border: 1px solid rgba(6,214,160,.35); color: var(--green);
+  }
+  .feedback-box.error {
+    background: rgba(239,35,60,.08); border: 1px solid rgba(239,35,60,.3); color: #ff6b81;
+  }
+  .feedback-box.info {
+    background: rgba(0,180,216,.08); border: 1px solid rgba(0,180,216,.3); color: #90e0ef;
+  }
+  .feedback-icon { font-size: 18px; margin-right: 8px; }
+
+  /* ─── CRITERIA CHECKLIST ─── */
+  .criteria-list { list-style: none; padding: 0; }
+  .criteria-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 16px; border-radius: 10px;
+    border: 1.5px solid transparent;
+    margin-bottom: 8px; cursor: pointer; transition: all .2s;
+    background: rgba(255,255,255,.03);
+  }
+  .criteria-item:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
+  .criteria-item.selected-yes {
+    background: rgba(6,214,160,.1); border-color: rgba(6,214,160,.4);
+  }
+  .criteria-item.selected-no {
+    background: rgba(239,35,60,.08); border-color: rgba(239,35,60,.3);
+  }
+  .criteria-check {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid var(--card-border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; transition: all .2s;
+  }
+  .criteria-item.selected-yes .criteria-check { background: var(--green); border-color: var(--green); color: var(--navy); }
+  .criteria-item.selected-no .criteria-check { background: var(--red); border-color: var(--red); color: white; }
+  .criteria-text { font-size: 13px; line-height: 1.6; }
+  .criteria-text strong { color: var(--white); font-size: 14px; display: block; margin-bottom: 2px; }
+
+  /* ─── TEXT AREA ─── */
+  .field-group { margin-bottom: 16px; }
+  .field-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--gray);
+    margin-bottom: 8px; display: block;
+  }
+  .field-textarea {
+    width: 100%; background: rgba(0,0,0,.25);
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px; padding: 14px 16px;
+    color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    line-height: 1.7; resize: vertical; min-height: 90px;
+    transition: border-color .2s;
+    outline: none;
+  }
+  .field-textarea:focus { border-color: var(--teal); }
+  .field-textarea::placeholder { color: var(--gray); font-style: italic; }
+
+  /* ─── XPBAR ─── */
+  .xp-bar-container {
+    margin: 16px 0;
+    background: rgba(0,0,0,.3);
+    border-radius: 20px; padding: 14px 20px;
+    border: 1px solid var(--card-border);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .xp-label { font-size: 12px; font-weight: 600; color: var(--green); white-space: nowrap; }
+  .xp-bar-track {
+    flex: 1; height: 8px; border-radius: 4px;
+    background: rgba(255,255,255,.08); overflow: hidden;
+  }
+  .xp-bar-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--green), #0BE7B7);
+    transition: width .5s cubic-bezier(.4,0,.2,1);
+  }
+  .xp-value { font-size: 12px; font-weight: 600; color: var(--gray); white-space: nowrap; }
+
+  /* ─── ACTION BUTTON ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 12px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all .2s; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: var(--navy);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,180,216,.3); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,183,3,.3); }
+  .btn-outline {
+    background: transparent; color: var(--teal);
+    border: 1.5px solid var(--teal);
+  }
+  .btn-outline:hover { background: rgba(0,180,216,.1); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; }
+
+  /* ─── REWARD POPUP ─── */
+  .reward-popup {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(.85);
+    z-index: 1000; background: var(--card-bg);
+    border: 1px solid var(--teal); border-radius: 24px;
+    padding: 40px 48px; text-align: center;
+    box-shadow: 0 24px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(0,180,216,.2);
+    opacity: 0; pointer-events: none; transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    min-width: 320px;
+  }
+  .reward-popup.show { opacity: 1; transform: translate(-50%,-50%) scale(1); pointer-events: all; }
+  .reward-popup .reward-emoji { font-size: 56px; margin-bottom: 16px; display: block; }
+  .reward-popup h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .reward-popup p { font-size: 14px; color: var(--gray); margin-bottom: 24px; }
+  .reward-xp {
+    font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800;
+    color: var(--green); margin-bottom: 4px;
+  }
+
+  /* ─── TIMER ─── */
+  .timer-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px;
+    background: rgba(255,183,3,.1); color: var(--gold);
+    border: 1px solid rgba(255,183,3,.25);
+  }
+
+  /* ─── PROGRESS RINGS ─── */
+  .progress-rings {
+    display: flex; gap: 20px; justify-content: center;
+    margin: 32px 0; flex-wrap: wrap;
+  }
+  .ring-item { text-align: center; }
+  .ring-svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 4; }
+  .ring-fill { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+  .ring-label { font-size: 11px; color: var(--gray); margin-top: 8px; font-weight: 500; }
+  .ring-val {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+    fill: var(--white);
+  }
+  .ring-sub { font-size: 9px; fill: var(--gray); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px; background: var(--card-border);
+    margin: 40px 0;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  @keyframes confettiFall {
+    from { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    to { transform: translateY(60px) rotate(360deg); opacity: 0; }
+  }
+
+  .card:nth-child(1) { animation-delay: .05s; }
+  .card:nth-child(2) { animation-delay: .15s; }
+  .card:nth-child(3) { animation-delay: .25s; }
+  .card:nth-child(4) { animation-delay: .35s; }
+
+  .highlight { color: var(--teal); font-weight: 600; }
+  .gold-text { color: var(--gold); font-weight: 600; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    header { padding: 16px 20px; }
+    main { padding: 32px 16px 60px; }
+    .card { padding: 22px 18px; }
+    .timeline-connector { width: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+  <!-- STUDENT VERSION BANNER -->
+  <div style="background:linear-gradient(90deg,#0077B6,#00B4D8);padding:8px 40px;text-align:center;font-size:12px;font-weight:600;color:white;letter-spacing:.06em;">
+    🎓 VERSIÓN ESTUDIANTE &nbsp;·&nbsp; Fundación Universitaria Monserrate &nbsp;·&nbsp; Fundamentos de Investigación
+  </div>
+<header>
+  <div class="logo">
+    <div class="logo-icon">I+</div>
+    <div class="logo-text">INVESTIGA<span>+</span></div>
+  </div>
+  <div class="header-right">
+    <span class="course-badge">Fundamentos de Investigación · FUM</span>
+    <div class="scoreboard">
+      <div class="score-pill xp">⚡ <span id="xp-total">0</span> XP</div>
+      <div class="score-pill">🏅 <span id="puntos-total">0</span> pts</div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-session">Sesión 6 · Ingeniería Industrial · Primer Semestre</div>
+    <h1>Del <em>Problema</em> a la<br>Idea de Investigación</h1>
+    <p>3 retos gamificados para aprender a identificar, evaluar y formular problemas de investigación. Completa cada reto para avanzar y ganar XP.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <span class="timer-chip">⏱ 90 min en total</span>
+      <span class="timer-chip" style="background:rgba(6,214,160,.1);color:var(--green);border-color:rgba(6,214,160,.25);">🎯 3 retos</span>
+      <span class="timer-chip" style="background:rgba(239,35,60,.1);color:#ff6b81;border-color:rgba(239,35,60,.25);">💎 300 XP disponibles</span>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline" id="timeline">
+    <div class="timeline-step active" id="step-0">
+      <div class="dot">0</div>
+      <span class="label" style="font-size:10px">Inicio</span>
+    </div>
+    <div class="timeline-connector"></div>
+    <div class="timeline-step" id="step-1">
+      <div class="dot">1</div>
+      <span class="label" style="font-size:10px">Reto 1</span>
+    </div>
+    <div class="timeline-connector"></div>
+    <div class="timeline-step" id="step-2">
+      <div class="dot">2</div>
+      <span class="label" style="font-size:10px">Reto 2</span>
+    </div>
+    <div class="timeline-connector"></div>
+    <div class="timeline-step" id="step-3">
+      <div class="dot">3</div>
+      <span class="label" style="font-size:10px">Reto 3</span>
+    </div>
+    <div class="timeline-connector"></div>
+    <div class="timeline-step" id="step-final">
+      <div class="dot">✓</div>
+      <span class="label" style="font-size:10px">Final</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       ACTIVIDAD EXPLORATORIA
+  ═══════════════════════════════════ -->
+  <div class="section-tag">
+    <div class="tag-icon" style="background:rgba(0,180,216,.15)">🔍</div>
+    <span class="tag-label">Actividad Exploratoria · Situación Problema</span>
+    <span class="tag-time">⏱ 15 min</span>
+  </div>
+
+  <div class="card">
+    <div class="situation-box">
+      <div class="sit-label">📋 Caso real · Empresa de muebles · Bogotá</div>
+      <p>Una pequeña empresa de fabricación de muebles en Bogotá, que usa madera de fuentes no sostenibles, está perdiendo clientes importantes. Los costos de producción son altos, el proceso de fabricación genera muchos residuos y no tienen un sistema para manejar las quejas de los clientes. El dueño quiere mejorar su negocio y ser más competitivo, pero no sabe por dónde empezar.</p>
+    </div>
+
+    <div class="reto-block">
+      <h3><div class="reto-num t">→</div> Preguntas para reflexión grupal</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="padding:12px 16px;border-radius:10px;background:rgba(0,180,216,.06);border:1px solid rgba(0,180,216,.15);font-size:13px;line-height:1.7;color:rgba(248,249,250,.85);">
+          <span style="color:var(--teal);font-weight:700;">①</span> ¿Qué problemas específicos identifican en este caso?
+        </div>
+        <div style="padding:12px 16px;border-radius:10px;background:rgba(0,180,216,.06);border:1px solid rgba(0,180,216,.15);font-size:13px;line-height:1.7;color:rgba(248,249,250,.85);">
+          <span style="color:var(--teal);font-weight:700;">②</span> Si fueran los ingenieros industriales a cargo, ¿qué harían para ayudar al dueño?
+        </div>
+        <div style="padding:12px 16px;border-radius:10px;background:rgba(0,180,216,.06);border:1px solid rgba(0,180,216,.15);font-size:13px;line-height:1.7;color:rgba(248,249,250,.85);">
+          <span style="color:var(--teal);font-weight:700;">③</span> ¿Qué preguntas necesitarían responder para resolver la situación?
+        </div>
+      </div>
+    </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════
+       RETO 1
+  ═══════════════════════════════════ -->
+  <div class="section-tag">
+    <div class="tag-icon" style="background:rgba(6,214,160,.15)">🎮</div>
+    <span class="tag-label">Reto 1 · Niveles de dificultad progresivos</span>
+    <span class="tag-time">⏱ 18 min</span>
+  </div>
+
+  <div class="card" id="reto1-card">
+    <div class="card-header">
+      <div>
+        <h2>🔎 Reto 1: Detective de Conceptos</h2>
+        <p style="margin-top:6px;margin-bottom:0;font-size:13px;">Distingue entre <span class="highlight">Problema</span>, <span class="gold-text">Idea</span> y <span style="color:var(--red)">Problema de Investigación</span></p>
+      </div>
+      <span class="difficulty-badge diff-1">Nivel 1 · Fácil</span>
+    </div>
+
+    <div class="xp-bar-container">
+      <span class="xp-label">⚡ XP Reto 1</span>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="xp-bar-1" style="width:0%"></div></div>
+      <span class="xp-value" id="xp-val-1">0 / 100 XP</span>
+    </div>
+
+    <p>Lee cada enunciado y clasifícalo correctamente. Obtienes <strong>25 XP</strong> por cada respuesta correcta al primer intento, <strong>10 XP</strong> al segundo.</p>
+
+    <!-- PREGUNTA 1.1 -->
+    <div class="reto-block" id="q1-1">
+      <h3><div class="reto-num t">1</div> Clasifica este enunciado</h3>
+      <div class="situation-box" style="margin-bottom:14px">
+        <p>"La empresa de muebles genera demasiados residuos en su proceso de producción."</p>
+      </div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="checkQ('q1-1','A','B')" data-val="A">
+          <span class="option-letter">A</span> Problema (situación que requiere solución práctica)
+        </button>
+        <button class="option-btn" onclick="checkQ('q1-1','B','B')" data-val="B">
+          <span class="option-letter">B</span> Idea de investigación (propuesta inicial de abordaje)
+        </button>
+        <button class="option-btn" onclick="checkQ('q1-1','C','B')" data-val="C">
+          <span class="option-letter">C</span> Problema de investigación (pregunta científicamente formulada)
+        </button>
+      </div>
+      <div class="feedback-box" id="fb-q1-1"></div>
+    </div>
+
+    <!-- PREGUNTA 1.2 -->
+    <div class="reto-block" id="q1-2">
+      <h3><div class="reto-num g">2</div> Clasifica este enunciado</h3>
+      <div class="situation-box" style="margin-bottom:14px">
+        <p>"¿Qué estrategias de producción sostenible pueden reducir los residuos en la industria de muebles de madera en Bogotá y cuál es su impacto en la competitividad empresarial?"</p>
+      </div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="checkQ('q1-2','A','C')" data-val="A">
+          <span class="option-letter">A</span> Problema (situación que requiere solución práctica)
+        </button>
+        <button class="option-btn" onclick="checkQ('q1-2','B','C')" data-val="B">
+          <span class="option-letter">B</span> Idea de investigación (propuesta inicial de abordaje)
+        </button>
+        <button class="option-btn" onclick="checkQ('q1-2','C','C')" data-val="C">
+          <span class="option-letter">C</span> Problema de investigación (pregunta científicamente formulada)
+        </button>
+      </div>
+      <div class="feedback-box" id="fb-q1-2"></div>
+    </div>
+
+    <!-- PREGUNTA 1.3 -->
+    <div class="reto-block" id="q1-3">
+      <h3><div class="reto-num r">3</div> Clasifica este enunciado</h3>
+      <div class="situation-box" style="margin-bottom:14px">
+        <p>"Ayudar a la empresa a ser más ecológica usando materiales reciclados en sus muebles."</p>
+      </div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="checkQ('q1-3','A','A')" data-val="A">
+          <span class="option-letter">A</span> Problema (situación que requiere solución práctica)
+        </button>
+        <button class="option-btn" onclick="checkQ('q1-3','B','A')" data-val="B">
+          <span class="option-letter">B</span> Idea de investigación (propuesta inicial de abordaje)
+        </button>
+        <button class="option-btn" onclick="checkQ('q1-3','C','A')" data-val="C">
+          <span class="option-letter">C</span> Problema de investigación (pregunta científicamente formulada)
+        </button>
+      </div>
+      <div class="feedback-box" id="fb-q1-3"></div>
+    </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════
+       RETO 2
+  ═══════════════════════════════════ -->
+  <div class="section-tag">
+    <div class="tag-icon" style="background:rgba(255,183,3,.15)">⚖️</div>
+    <span class="tag-label">Reto 2 · Evaluación con criterios</span>
+    <span class="tag-time">⏱ 20 min</span>
+  </div>
+
+  <div class="card" id="reto2-card">
+    <div class="card-header">
+      <div>
+        <h2>🔬 Reto 2: El Jurado de Investigación</h2>
+        <p style="margin-top:6px;margin-bottom:0;font-size:13px;">Evalúa si un problema cumple los criterios de un <span class="highlight">buen problema de investigación</span></p>
+      </div>
+      <span class="difficulty-badge diff-2">Nivel 2 · Medio</span>
+    </div>
+
+    <div class="xp-bar-container">
+      <span class="xp-label">⚡ XP Reto 2</span>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="xp-bar-2" style="width:0%"></div></div>
+      <span class="xp-value" id="xp-val-2">0 / 100 XP</span>
+    </div>
+
+    <p>Como jurado de investigación, debes evaluar el siguiente problema candidato usando los <strong>3 criterios</strong> estudiados. Marca cada criterio como ✅ Cumple o ❌ No cumple y luego da tu veredicto.</p>
+
+    <div class="situation-box">
+      <div class="sit-label">📄 Problema candidato a evaluar</div>
+      <p>"¿De qué manera la falta de un sistema de gestión de quejas afecta la retención de clientes en empresas manufactureras de muebles de pequeño y mediano tamaño en la ciudad de Bogotá durante el período 2024–2025?"</p>
+    </div>
+
+    <div class="reto-block">
+      <h3><div class="reto-num t">①</div> Evalúa cada criterio</h3>
+      <ul class="criteria-list" id="criteria-list">
+        <li class="criteria-item" id="c-factibilidad">
+          <div class="criteria-check" id="cc-factibilidad"></div>
+          <div class="criteria-text">
+            <strong>⚙️ Factibilidad</strong>
+            ¿Se puede investigar? ¿Existen datos accesibles, tiempo suficiente y recursos para llevar a cabo el estudio?
+          </div>
+        </li>
+        <li class="criteria-item" id="c-relevancia">
+          <div class="criteria-check" id="cc-relevancia"></div>
+          <div class="criteria-text">
+            <strong>🌍 Relevancia</strong>
+            ¿Es importante? ¿Aporta valor a la sociedad, a la industria manufacturera o al conocimiento científico?
+          </div>
+        </li>
+        <li class="criteria-item" id="c-claridad">
+          <div class="criteria-check" id="cc-claridad"></div>
+          <div class="criteria-text">
+            <strong>💡 Claridad</strong>
+            ¿Se entiende con precisión qué se quiere investigar? ¿Es concreto y específico?
+          </div>
+        </li>
+      </ul>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="setCriteria('factibilidad','yes')" style="font-size:12px;padding:8px 14px;">✅ Factibilidad: SÍ</button>
+        <button class="btn btn-outline btn-sm" onclick="setCriteria('factibilidad','no')" style="font-size:12px;padding:8px 14px;">❌ Factibilidad: NO</button>
+        <button class="btn btn-primary btn-sm" onclick="setCriteria('relevancia','yes')" style="font-size:12px;padding:8px 14px;background:linear-gradient(135deg,#06D6A0,#059973);">✅ Relevancia: SÍ</button>
+        <button class="btn btn-outline btn-sm" onclick="setCriteria('relevancia','no')" style="font-size:12px;padding:8px 14px;color:var(--red);border-color:var(--red);">❌ Relevancia: NO</button>
+        <button class="btn btn-primary btn-sm" onclick="setCriteria('claridad','yes')" style="font-size:12px;padding:8px 14px;background:linear-gradient(135deg,#FFB703,#FB8500);color:var(--navy);">✅ Claridad: SÍ</button>
+        <button class="btn btn-outline btn-sm" onclick="setCriteria('claridad','no')" style="font-size:12px;padding:8px 14px;color:var(--gold);border-color:var(--gold);">❌ Claridad: NO</button>
+      </div>
+    </div>
+
+    <div class="reto-block" id="veredicto-block" style="display:none">
+      <h3><div class="reto-num g">②</div> Tu veredicto final</h3>
+      <div class="options-grid">
+        <button class="option-btn" onclick="setVeredicto('aprobado')">
+          <span class="option-letter" style="background:rgba(6,214,160,.2);color:var(--green)">✓</span>
+          <strong>APROBADO</strong> — El problema cumple los criterios y es investigable
+        </button>
+        <button class="option-btn" onclick="setVeredicto('observaciones')">
+          <span class="option-letter" style="background:rgba(255,183,3,.2);color:var(--gold)">!</span>
+          <strong>APROBADO CON OBSERVACIONES</strong> — Cumple la mayoría, pero necesita ajustes menores
+        </button>
+        <button class="option-btn" onclick="setVeredicto('rechazado')">
+          <span class="option-letter" style="background:rgba(239,35,60,.15);color:var(--red)">✗</span>
+          <strong>RECHAZADO</strong> — No cumple los criterios mínimos
+        </button>
+      </div>
+      <div class="feedback-box" id="fb-veredicto"></div>
+    </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════
+       RETO 3
+  ═══════════════════════════════════ -->
+  <div class="section-tag">
+    <div class="tag-icon" style="background:rgba(239,35,60,.15)">🚀</div>
+    <span class="tag-label">Reto 3 · Creación guiada</span>
+    <span class="tag-time">⏱ 22 min</span>
+  </div>
+
+  <div class="card" id="reto3-card">
+    <div class="card-header">
+      <div>
+        <h2>✍️ Reto 3: El Laboratorio de Ideas</h2>
+        <p style="margin-top:6px;margin-bottom:0;font-size:13px;">Transforma una <span class="gold-text">idea vaga</span> en un <span class="highlight">problema de investigación válido</span></p>
+      </div>
+      <span class="difficulty-badge diff-3">Nivel 3 · Difícil</span>
+    </div>
+
+    <div class="xp-bar-container">
+      <span class="xp-label">⚡ XP Reto 3</span>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="xp-bar-3" style="width:0%"></div></div>
+      <span class="xp-value" id="xp-val-3">0 / 100 XP</span>
+    </div>
+
+    <p>Usa la <strong>idea vaga</strong> proporcionada para construir, paso a paso, un problema de investigación bien formulado. Cada paso tiene un criterio de evaluación y <strong>retroalimentación inmediata</strong>.</p>
+
+    <div class="situation-box">
+      <div class="sit-label">💡 Idea vaga de partida</div>
+      <p>"Mejorar el transporte de los estudiantes de la Fundación Universitaria Monserrate."</p>
+    </div>
+
+    <!-- PASO A: PROBLEMA REAL -->
+    <div class="reto-block">
+      <h3><div class="reto-num t">A</div> Identifica el problema real (observación)</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Describe en una oración <strong>qué fenómeno concreto y observable</strong> hay detrás de la idea. Evita soluciones, usa solo descripción de hechos.</p>
+      <div class="field-group">
+        <label class="field-label">El problema real es...</label>
+        <textarea class="field-textarea" id="r3-problema" placeholder="Ej: Las rutas de transporte universitario no se ajustan a los horarios de clase, lo que genera llegadas tardías frecuentes en estudiantes de la FUM." rows="3"></textarea>
+      </div>
+      <button class="btn btn-outline" onclick="evalPasoA()" style="font-size:13px;padding:9px 18px;">Verificar paso A →</button>
+      <div class="feedback-box" id="fb-r3-a"></div>
+    </div>
+
+    <!-- PASO B: DELIMITACIÓN -->
+    <div class="reto-block">
+      <h3><div class="reto-num g">B</div> Delimita el problema (¿quién, dónde, cuándo?)</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Un buen problema de investigación está <strong>acotado</strong>. Especifica el contexto.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div class="field-group">
+          <label class="field-label">¿Quién? (población)</label>
+          <textarea class="field-textarea" id="r3-quien" placeholder="Estudiantes de primer semestre de Ing. Industrial de la FUM" rows="2" style="min-height:70px;"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">¿Dónde? (lugar)</label>
+          <textarea class="field-textarea" id="r3-donde" placeholder="Fundación Universitaria Monserrate, Bogotá" rows="2" style="min-height:70px;"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">¿Cuándo? (período)</label>
+          <textarea class="field-textarea" id="r3-cuando" placeholder="Segundo semestre de 2025" rows="2" style="min-height:70px;"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Variable principal a medir</label>
+          <textarea class="field-textarea" id="r3-variable" placeholder="Puntualidad, uso de rutas, tiempos de desplazamiento" rows="2" style="min-height:70px;"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="evalPasoB()" style="font-size:13px;padding:9px 18px;">Verificar paso B →</button>
+      <div class="feedback-box" id="fb-r3-b"></div>
+    </div>
+
+    <!-- PASO C: PREGUNTA DE INVESTIGACIÓN -->
+    <div class="reto-block">
+      <h3><div class="reto-num r">C</div> Formula la pregunta de investigación</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Usa los elementos anteriores para escribir <strong>una sola pregunta de investigación</strong> que sea: precisa, medible, factible, relevante y original. Debe comenzar con ¿Cómo...? ¿Qué...? ¿Cuál...? ¿En qué medida...?</p>
+      <div class="field-group">
+        <label class="field-label">Mi pregunta de investigación</label>
+        <textarea class="field-textarea" id="r3-pregunta" placeholder="¿En qué medida la ineficiencia en las rutas de transporte universitario afecta la puntualidad de los estudiantes de la FUM en Bogotá durante el primer semestre de 2025?" rows="3"></textarea>
+      </div>
+      <button class="btn btn-gold" onclick="evalPasoC()" style="font-size:13px;padding:10px 20px;">✓ Validar pregunta final</button>
+      <div class="feedback-box" id="fb-r3-c"></div>
+    </div>
+
+    <!-- AUTOEVALUACIÓN FINAL -->
+    <div class="reto-block" id="autoeval-block" style="display:none">
+      <h3><div class="reto-num t">D</div> Autoevaluación con rúbrica rápida</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Evalúa tu pregunta marcando cuántos criterios cumple:</p>
+      <div style="display:grid;gap:8px;" id="rubrica-items">
+        <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--card-border);cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="rb1" onchange="calcRubrica()" style="width:16px;height:16px;accent-color:var(--teal);">
+          Mi pregunta empieza con ¿Cómo? ¿Qué? ¿Cuál? ¿En qué medida?
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--card-border);cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="rb2" onchange="calcRubrica()" style="width:16px;height:16px;accent-color:var(--teal);">
+          Incluye la población (quién) y el contexto (dónde/cuándo)
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--card-border);cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="rb3" onchange="calcRubrica()" style="width:16px;height:16px;accent-color:var(--teal);">
+          Menciona al menos una variable medible
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--card-border);cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="rb4" onchange="calcRubrica()" style="width:16px;height:16px;accent-color:var(--teal);">
+          Es posible responderla con datos reales (factible)
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--card-border);cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="rb5" onchange="calcRubrica()" style="width:16px;height:16px;accent-color:var(--teal);">
+          Aporta algo útil para la ingeniería industrial o la gestión universitaria
+        </label>
+      </div>
+      <div id="rubrica-result" style="margin-top:16px;font-size:14px;font-weight:600;display:none;"></div>
+    </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════
+       CIERRE Y RESUMEN
+  ═══════════════════════════════════ -->
+  <div class="section-tag">
+    <div class="tag-icon" style="background:rgba(255,183,3,.15)">🏁</div>
+    <span class="tag-label">Cierre · Síntesis y recompensa final</span>
+    <span class="tag-time">⏱ 15 min</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>🏆 Panel de Resultados</h2>
+    </div>
+
+    <div class="progress-rings">
+      <div class="ring-item">
+        <svg class="ring-svg" width="80" height="80" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="ring-fill" cx="40" cy="40" r="32" stroke="#06D6A0"
+            stroke-dasharray="201" id="ring-r1" stroke-dashoffset="201"/>
+          <text x="40" y="37" text-anchor="middle" class="ring-val" id="ring-r1-text">0</text>
+          <text x="40" y="50" text-anchor="middle" class="ring-sub">Reto 1</text>
+        </svg>
+        <div class="ring-label">Detective</div>
+      </div>
+      <div class="ring-item">
+        <svg class="ring-svg" width="80" height="80" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="ring-fill" cx="40" cy="40" r="32" stroke="#FFB703"
+            stroke-dasharray="201" id="ring-r2" stroke-dashoffset="201"/>
+          <text x="40" y="37" text-anchor="middle" class="ring-val" id="ring-r2-text">0</text>
+          <text x="40" y="50" text-anchor="middle" class="ring-sub">Reto 2</text>
+        </svg>
+        <div class="ring-label">Jurado</div>
+      </div>
+      <div class="ring-item">
+        <svg class="ring-svg" width="80" height="80" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="ring-fill" cx="40" cy="40" r="32" stroke="#00B4D8"
+            stroke-dasharray="201" id="ring-r3" stroke-dashoffset="201"/>
+          <text x="40" y="37" text-anchor="middle" class="ring-val" id="ring-r3-text">0</text>
+          <text x="40" y="50" text-anchor="middle" class="ring-sub">Reto 3</text>
+        </svg>
+        <div class="ring-label">Laboratorio</div>
+      </div>
+      <div class="ring-item">
+        <svg class="ring-svg" width="80" height="80" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="ring-fill" cx="40" cy="40" r="32" stroke="#FB8500"
+            stroke-dasharray="201" id="ring-total" stroke-dashoffset="201"/>
+          <text x="40" y="37" text-anchor="middle" class="ring-val" id="ring-total-text">0</text>
+          <text x="40" y="50" text-anchor="middle" class="ring-sub">Total XP</text>
+        </svg>
+        <div class="ring-label" style="color:var(--gold-dark)">⭐ Total</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px;">
+      <div style="padding:18px;border-radius:14px;background:rgba(6,214,160,.08);border:1px solid rgba(6,214,160,.2);text-align:center;">
+        <div style="font-size:11px;color:var(--green);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">🏅 Investigador Novato</div>
+        <div style="font-size:12px;color:var(--gray);">0–149 XP</div>
+      </div>
+      <div style="padding:18px;border-radius:14px;background:rgba(255,183,3,.08);border:1px solid rgba(255,183,3,.2);text-align:center;">
+        <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">🔭 Analista en Formación</div>
+        <div style="font-size:12px;color:var(--gray);">150–249 XP</div>
+      </div>
+      <div style="padding:18px;border-radius:14px;background:rgba(0,180,216,.08);border:1px solid rgba(0,180,216,.2);text-align:center;">
+        <div style="font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">🧑‍🔬 Investigador Activo</div>
+        <div style="font-size:12px;color:var(--gray);">250–300 XP</div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;text-align:center;">
+      <button class="btn btn-gold" onclick="calcularFinal()" style="font-size:15px;padding:14px 32px;">
+        🏆 Ver mi resultado final
+      </button>
+    </div>
+  </div>
+
+  
+</main>
+
+<!-- REWARD POPUP -->
+<div class="reward-popup" id="reward-popup">
+  <span class="reward-emoji" id="reward-emoji">🎉</span>
+  <h3 id="reward-title">¡Excelente!</h3>
+  <p id="reward-msg">Has completado el reto</p>
+  <div class="reward-xp" id="reward-xp">+25 XP</div>
+  <button class="btn btn-primary" onclick="closeReward()" style="margin-top:8px;">Continuar →</button>
+</div>
+<div id="overlay" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:none;" onclick="closeReward()"></div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────
+let xp = { r1: 0, r2: 0, r3: 0 };
+let attempts = {};
+let criteriaState = {};
+let verdedictoSet = false;
+let pasoA_done = false, pasoB_done = false;
+
+// ─── XP SYSTEM ───────────────────────────────────────────
+function addXP(reto, amount) {
+  xp[`r${reto}`] = Math.min(100, xp[`r${reto}`] + amount);
+  updateUI();
+}
+
+function updateUI() {
+  const total = xp.r1 + xp.r2 + xp.r3;
+  document.getElementById('xp-total').textContent = total;
+  document.getElementById('puntos-total').textContent = Math.round(total * 3.33);
+
+  ['1','2','3'].forEach(r => {
+    const pct = xp[`r${r}`];
+    document.getElementById(`xp-bar-${r}`).style.width = pct + '%';
+    document.getElementById(`xp-val-${r}`).textContent = `${pct} / 100 XP`;
+    document.getElementById(`ring-r${r}-text`).textContent = pct;
+    const offset = 201 - (201 * pct / 100);
+    document.getElementById(`ring-r${r}`).style.strokeDashoffset = offset;
+  });
+
+  const ringOffset = 201 - (201 * total / 300);
+  document.getElementById('ring-total').style.strokeDashoffset = ringOffset;
+  document.getElementById('ring-total-text').textContent = total;
+}
+
+// ─── RETO 1 ───────────────────────────────────────────────
+function checkQ(qid, selected, correct) {
+  const block = document.getElementById(qid);
+  const btns = block.querySelectorAll('.option-btn');
+  const fb = document.getElementById(`fb-${qid}`);
+  const key = `${qid}-${selected}`;
+
+  if (!attempts[qid]) attempts[qid] = 0;
+  attempts[qid]++;
+
+  btns.forEach(b => b.classList.add('disabled'));
+
+  const feedbacks = {
+    'q1-1-A': { ok: true,  msg: '✅ ¡Correcto! Es un <strong>Problema</strong>: describe una situación observable que requiere solución, pero no plantea aún una pregunta investigable.' },
+    'q1-1-B': { ok: false, msg: '❌ No exactamente. Piensa: ¿este enunciado solo describe una situación negativa observable, o ya propone una dirección de solución? Inténtalo de nuevo.' },
+    'q1-1-C': { ok: false, msg: '❌ Un problema de investigación debe formularse como pregunta precisa con variables medibles. ¿Este enunciado tiene forma de pregunta científica? Inténtalo de nuevo.' },
+    'q1-2-A': { ok: false, msg: '❌ Los problemas son situaciones observables. ¿Este enunciado describe una situación, propone una solución o hace una pregunta científica? Inténtalo de nuevo.' },
+    'q1-2-B': { ok: false, msg: '❌ Una idea de investigación es una propuesta inicial vaga de solución. ¿Tiene este enunciado variables específicas, población y delimitación? Inténtalo de nuevo.' },
+    'q1-2-C': { ok: true,  msg: '✅ ¡Correcto! Es un <strong>Problema de Investigación</strong>: está formulado como pregunta, incluye variables (residuos, competitividad), contexto (manufactura de muebles, Bogotá) y es medible.' },
+    'q1-3-A': { ok: false, msg: '❌ Recuerda: un problema describe hechos. Una idea ya propone un camino de solución. ¿Cuál de los dos hace este enunciado? Inténtalo de nuevo.' },
+    'q1-3-B': { ok: true,  msg: '✅ ¡Correcto! Es una <strong>Idea de Investigación</strong>: propone un camino inicial ("materiales reciclados") pero es vaga, sin pregunta específica ni variables delimitadas.' },
+    'q1-3-C': { ok: false, msg: '❌ Un problema de investigación requiere una pregunta precisa con variables y contexto. Este es demasiado vago → es una <strong>Idea</strong>.' },
+  };
+
+  const f = feedbacks[`${qid}-${selected}`] || { ok: false, msg: 'Intenta de nuevo.' };
+
+  fb.className = `feedback-box show ${f.ok ? 'success' : 'error'}`;
+  fb.innerHTML = `<span class="feedback-icon">${f.ok ? '🎯' : '💡'}</span> ${f.msg}`;
+
+  if (f.ok) {
+    btns.forEach(b => {
+      if (b.dataset.val === selected) b.classList.add('correct');
+    });
+    const pts = attempts[qid] === 1 ? 25 : 10;
+    addXP(1, pts);
+    showReward(pts, qid);
+  } else {
+    btns.forEach(b => {
+      if (b.dataset.val === selected) b.classList.add('incorrect');
+      else b.classList.remove('disabled');
+    });
+    if (fb) fb.innerHTML += ' <span style="color:var(--gold);font-size:12px;font-weight:600;"> Intenta con otra opción.</span>';
+  }
+}
+
+// ─── RETO 2 ───────────────────────────────────────────────
+function setCriteria(name, val) {
+  criteriaState[name] = val;
+  const item = document.getElementById(`c-${name}`);
+  const check = document.getElementById(`cc-${name}`);
+  item.className = `criteria-item selected-${val === 'yes' ? 'yes' : 'no'}`;
+  check.textContent = val === 'yes' ? '✓' : '✗';
+
+  if (Object.keys(criteriaState).length === 3) {
+    document.getElementById('veredicto-block').style.display = 'block';
+    document.getElementById('veredicto-block').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  if (!xp.r2) addXP(2, 15);
+}
+
+function setVeredicto(v) {
+  if (verdedictoSet) return;
+  verdedictoSet = true;
+  const fb = document.getElementById('fb-veredicto');
+  const btns = document.querySelectorAll('#veredicto-block .option-btn');
+  btns.forEach(b => b.classList.add('disabled'));
+
+  const allYes = criteriaState.factibilidad === 'yes' && criteriaState.relevancia === 'yes' && criteriaState.claridad === 'yes';
+
+  if (v === 'aprobado' && allYes) {
+    fb.className = 'feedback-box show success';
+    fb.innerHTML = '✅ ¡Veredicto correcto! El problema cumple <strong>los 3 criterios</strong>: es factible (datos accesibles en Bogotá 2024–2025), relevante (impacto en manufactura y competitividad) y claro (pregunta precisa con variables y delimitación). <strong>+50 XP</strong>';
+    addXP(2, 50);
+    showReward(50, 'reto2');
+  } else if (v === 'observaciones') {
+    fb.className = 'feedback-box show info';
+    fb.innerHTML = '💡 Parcialmente correcto. El problema sí cumple los 3 criterios, aunque el criterio de <strong>factibilidad</strong> podría cuestionarse si no hay acceso a datos de la empresa. Con una aclaración de fuentes de información, estaría completamente aprobado. <strong>+25 XP</strong>';
+    addXP(2, 25);
+  } else {
+    fb.className = 'feedback-box show error';
+    fb.innerHTML = '❌ Revisa tu evaluación de cada criterio. ¿El problema tiene delimitación geográfica y temporal? ¿Es posible conseguir datos para responderlo? ¿Se entiende con precisión qué se investiga? Reconsidera tu veredicto.';
+  }
+}
+
+// ─── RETO 3 ───────────────────────────────────────────────
+function evalPasoA() {
+  const val = document.getElementById('r3-problema').value.trim();
+  const fb = document.getElementById('fb-r3-a');
+  if (val.length < 30) {
+    fb.className = 'feedback-box show error';
+    fb.innerHTML = '❌ La descripción es muy corta. Elabora más: ¿qué ocurre concretamente? ¿quién lo sufre? ¿con qué frecuencia?';
+    return;
+  }
+  fb.className = 'feedback-box show success';
+  fb.innerHTML = '✅ ¡Bien! Tienes una descripción del problema. Verifica que describes <strong>hechos observables</strong>, no soluciones. Avanza al paso B. <strong>+15 XP</strong>';
+  if (!pasoA_done) { addXP(3, 15); pasoA_done = true; }
+}
+
+function evalPasoB() {
+  const quien = document.getElementById('r3-quien').value.trim();
+  const donde = document.getElementById('r3-donde').value.trim();
+  const cuando = document.getElementById('r3-cuando').value.trim();
+  const variable = document.getElementById('r3-variable').value.trim();
+  const fb = document.getElementById('fb-r3-b');
+
+  const filled = [quien, donde, cuando, variable].filter(v => v.length > 5).length;
+  if (filled < 3) {
+    fb.className = 'feedback-box show error';
+    fb.innerHTML = '❌ Completa al menos 3 de los 4 campos de delimitación. Sin esto, el problema será demasiado amplio para investigar.';
+    return;
+  }
+  fb.className = 'feedback-box show success';
+  fb.innerHTML = '✅ ¡Excelente delimitación! Ya tienes los ingredientes para tu pregunta de investigación. Avanza al paso C. <strong>+20 XP</strong>';
+  if (!pasoB_done) { addXP(3, 20); pasoB_done = true; }
+}
+
+function evalPasoC() {
+  const val = document.getElementById('r3-pregunta').value.trim();
+  const fb = document.getElementById('fb-r3-c');
+
+  const starters = ['¿cómo', '¿qué', '¿cuál', '¿en qué', '¿de qué', '¿cuáles'];
+  const hasStarter = starters.some(s => val.toLowerCase().startsWith(s));
+  const hasQuestion = val.includes('?');
+  const hasLength = val.length > 50;
+
+  if (!hasStarter || !hasQuestion || !hasLength) {
+    fb.className = 'feedback-box show error';
+    fb.innerHTML = '❌ Tu pregunta necesita ajustes: debe comenzar con ¿Cómo...? ¿Qué...? ¿Cuál...? o similar, incluir un signo de cierre (?) y tener suficiente detalle (mínimo 50 caracteres). Revísala.';
+    return;
+  }
+
+  fb.className = 'feedback-box show success';
+  fb.innerHTML = '🎯 ¡Tu pregunta tiene la estructura correcta! Ahora completa la autoevaluación con la rúbrica. <strong>+30 XP</strong>';
+  addXP(3, 30);
+  document.getElementById('autoeval-block').style.display = 'block';
+  setTimeout(() => document.getElementById('autoeval-block').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 200);
+}
+
+function calcRubrica() {
+  const checks = ['rb1','rb2','rb3','rb4','rb5'].filter(id => document.getElementById(id).checked).length;
+  const result = document.getElementById('rubrica-result');
+  result.style.display = 'block';
+
+  if (checks === 5) {
+    result.innerHTML = '<span style="color:var(--green)">⭐ Perfecto (5/5) — Tu pregunta es un Problema de Investigación completo. +35 XP bonus!</span>';
+    addXP(3, 35);
+    showReward(35, 'rubrica');
+  } else if (checks >= 3) {
+    result.innerHTML = `<span style="color:var(--gold)">✅ Bien (${checks}/5) — Revisa los criterios que no marcaste y ajusta tu pregunta antes de entregar.</span>`;
+  } else {
+    result.innerHTML = `<span style="color:#ff6b81">⚠️ En progreso (${checks}/5) — Regresa al paso B y añade más contexto y variables a tu pregunta.</span>`;
+  }
+}
+
+// ─── REWARD POPUP ─────────────────────────────────────────
+const rewardData = {
+  'q1-1': { emoji: '🔍', title: '¡Primera identificación!', msg: 'Reconociste el problema correctamente' },
+  'q1-2': { emoji: '🧠', title: '¡Gran razonamiento!', msg: 'Identificaste el problema de investigación' },
+  'q1-3': { emoji: '💡', title: '¡Concepto claro!', msg: 'Distinguiste la idea de investigación' },
+  'reto2':{ emoji: '⚖️', title: '¡Veredicto correcto!', msg: 'Aplicaste los criterios de investigabilidad' },
+  'rubrica':{ emoji: '🏆', title: '¡Pregunta perfecta!', msg: 'Tu problema de investigación está completo' },
+};
+
+function showReward(pts, key) {
+  const d = rewardData[key] || { emoji: '⭐', title: '¡Bien hecho!', msg: 'Completaste este paso' };
+  document.getElementById('reward-emoji').textContent = d.emoji;
+  document.getElementById('reward-title').textContent = d.title;
+  document.getElementById('reward-msg').textContent = d.msg;
+  document.getElementById('reward-xp').textContent = `+${pts} XP`;
+  document.getElementById('reward-popup').classList.add('show');
+  document.getElementById('overlay').style.display = 'block';
+}
+function closeReward() {
+  document.getElementById('reward-popup').classList.remove('show');
+  document.getElementById('overlay').style.display = 'none';
+}
+
+// ─── RESULTADO FINAL ──────────────────────────────────────
+function calcularFinal() {
+  const total = xp.r1 + xp.r2 + xp.r3;
+  let nivel, emoji;
+  if (total >= 250) { nivel = '🧑‍🔬 Investigador Activo'; emoji = '🏆'; }
+  else if (total >= 150) { nivel = '🔭 Analista en Formación'; emoji = '🎖️'; }
+  else { nivel = '🏅 Investigador Novato'; emoji = '⭐'; }
+
+  document.getElementById('reward-emoji').textContent = emoji;
+  document.getElementById('reward-title').textContent = nivel;
+  document.getElementById('reward-msg').textContent = `Has acumulado ${total} XP de 300 posibles. ¡Descarga el formato y completa tu problema de investigación!`;
+  document.getElementById('reward-xp').textContent = `${total} XP TOTAL`;
+  document.getElementById('reward-popup').classList.add('show');
+  document.getElementById('overlay').style.display = 'block';
+
+  updateTimeline(4);
+}
+
+// ─── TIMELINE ─────────────────────────────────────────────
+function updateTimeline(step) {
+  for (let i = 0; i <= 4; i++) {
+    const ids = ['step-0','step-1','step-2','step-3','step-final'];
+    const el = document.getElementById(ids[i]);
+    if (!el) continue;
+    el.classList.remove('active','done');
+    if (i < step) el.classList.add('done');
+    else if (i === step) el.classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
